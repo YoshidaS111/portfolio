@@ -508,7 +508,7 @@ h1, h2, h3, h4 {
     display: grid;
     grid-template-columns: 1fr 240px;
     gap: 25px;
-    padding: 25px 30px 35px;
+    padding: 25px 30px 10px;
 }
 
 @media (max-width: 768px) {
@@ -521,7 +521,7 @@ h1, h2, h3, h4 {
     background: rgba(0, 0, 0, 0.35);
     padding: 15px 20px;
     border-radius: 6px;
-    margin-bottom: 25px;
+    margin-bottom: 0;
     display: flex;
     gap: 12px;
     align-items: center;
@@ -825,7 +825,7 @@ h1, h2, h3, h4 {
     }
     
     .steam-body {
-        padding: 18px 20px 25px;
+        padding: 18px 20px 10px;
         gap: 20px;
     }
     
@@ -915,14 +915,14 @@ footer {
    Steam Store Style Full-width Screenshot Gallery
    ========================================================================== */
 .steam-gallery-section {
-    padding: 0 30px 35px;
+    padding: 0 30px 30px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    margin-top: 10px;
-    padding-top: 25px;
+    margin-top: 0;
+    padding-top: 15px;
 }
 
 .steam-gallery-header {
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .steam-gallery-main {
@@ -984,8 +984,8 @@ footer {
 
 @media (max-width: 768px) {
     .steam-gallery-section {
-        padding: 0 20px 25px;
-        padding-top: 20px;
+        padding: 0 20px 20px;
+        padding-top: 12px;
     }
     .steam-gallery-main {
         height: 240px;
