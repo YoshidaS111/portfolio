@@ -95,6 +95,51 @@ document.addEventListener('DOMContentLoaded', () => {
                 awardBox.style.display = 'none';
             }
         }
+        // Screenshots Gallery (Steam Style hover & click preview)
+        const gallerySection = document.getElementById('steam-gallery-section');
+        const galleryMainImg = document.getElementById('steam-gallery-main-img');
+        const galleryThumbs = document.getElementById('steam-gallery-thumbs');
+
+        const screenshotEls = card.querySelectorAll('.work-screenshots img');
+        if (gallerySection && galleryMainImg && galleryThumbs) {
+            galleryThumbs.innerHTML = '';
+            if (screenshotEls && screenshotEls.length > 0) {
+                gallerySection.style.display = 'block';
+
+                screenshotEls.forEach((imgEl, index) => {
+                    const imgSrc = imgEl.getAttribute('data-src') || imgEl.src;
+                    const thumb = document.createElement('div');
+                    thumb.className = `steam-gallery-thumb-item${index === 0 ? ' active' : ''}`;
+                    thumb.innerHTML = `<img src="${imgSrc}" alt="Screenshot ${index + 1}">`;
+
+                    const switchImg = () => {
+                        if (galleryMainImg.src !== imgSrc) {
+                            galleryMainImg.style.opacity = '0.4';
+                            setTimeout(() => {
+                                galleryMainImg.src = imgSrc;
+                                galleryMainImg.style.opacity = '1';
+                            }, 50);
+                        }
+                        galleryThumbs.querySelectorAll('.steam-gallery-thumb-item').forEach(t => t.classList.remove('active'));
+                        thumb.classList.add('active');
+                    };
+
+                    // Hover (mouseenter) to switch
+                    thumb.addEventListener('mouseenter', switchImg);
+                    // Click to switch
+                    thumb.addEventListener('click', switchImg);
+
+                    galleryThumbs.appendChild(thumb);
+                });
+
+                // Set initial preview to first image
+                const firstSrc = screenshotEls[0].getAttribute('data-src') || screenshotEls[0].src;
+                galleryMainImg.src = firstSrc;
+                galleryMainImg.style.opacity = '1';
+            } else {
+                gallerySection.style.display = 'none';
+            }
+        }
 
         const modal = document.getElementById('steam-modal');
         if (modal) {

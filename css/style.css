@@ -909,3 +909,101 @@ footer {
     
     #contact { padding: 50px 10px; }
 }
+
+
+/* ==========================================================================
+   Steam Store Style Full-width Screenshot Gallery
+   ========================================================================== */
+.steam-gallery-section {
+    padding: 0 30px 35px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 10px;
+    padding-top: 25px;
+}
+
+.steam-gallery-header {
+    margin-bottom: 15px;
+}
+
+.steam-gallery-main {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    background: #080a0e;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    border: 1px solid rgba(103, 193, 245, 0.25);
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8), 0 4px 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.steam-gallery-main img {
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #080a0e;
+    transition: opacity 0.2s ease;
+}
+
+.steam-gallery-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.steam-gallery-thumb-item {
+    position: relative;
+    height: 90px;
+    background: #080a0e;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    opacity: 0.55;
+    transition: all 0.2s ease;
+}
+
+.steam-gallery-thumb-item:hover,
+.steam-gallery-thumb-item.active {
+    opacity: 1;
+    border-color: #67c1f5;
+    box-shadow: 0 0 12px rgba(103, 193, 245, 0.6);
+    transform: translateY(-2px);
+}
+
+.steam-gallery-thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .steam-gallery-section {
+        padding: 0 20px 25px;
+        padding-top: 20px;
+    }
+    .steam-gallery-main {
+        height: 240px;
+    }
+    .steam-gallery-thumbs {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+    .steam-gallery-thumb-item {
+        height: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .steam-gallery-main {
+        height: 190px;
+    }
+    .steam-gallery-thumb-item {
+        height: 48px;
+    }
+}
