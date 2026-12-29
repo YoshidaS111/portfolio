@@ -78,7 +78,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const actionsEl = document.getElementById('steam-actions');
 
         if (titleEl) titleEl.innerHTML = title;
-        if (bannerEl) bannerEl.src = bannerSrc;
+        if (bannerEl) {
+            if (bannerSrc) {
+                bannerEl.src = bannerSrc;
+                bannerEl.style.display = '';
+            } else {
+                bannerEl.removeAttribute('src');
+                bannerEl.style.display = 'none';
+            }
+        }
         if (descEl) descEl.innerHTML = desc;
         if (dateEl) dateEl.innerHTML = dateHtml || '—';
         if (roleEl) roleEl.innerHTML = role;
